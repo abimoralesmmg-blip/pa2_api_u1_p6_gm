@@ -3,6 +3,7 @@ package ude.edu.pa2.api.ejecucion;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
+import jakarta.enterprise.inject.spi.CDI;
 import jakarta.inject.Inject;
 import ude.edu.pa2.api.bodega.Pedido;
 import ude.edu.pa2.api.bodega.PedidoService;
@@ -22,18 +23,41 @@ public class Main {
     
     public static class App implements QuarkusApplication{
         
-        @Inject
+        //modelos IoC
+        //1.DI
+       /*  @Inject
         private PedidoService pedidoService;
+        
+        */
 
-        @Inject
+         @Inject
         private BancaService bancaService;
+        //2. service Locator (Lookup) 
+
+        //private PedidoService pedidoService = CDI.current().select(PedidoService.class).get();
+       
         
         @Override
         public int run(String... args) {
         
         System.out.println("------TALLER PEDIDO------");
-        Pedido pedido = new Pedido("Genessis Molina", "coca cola", 100.0, "gamolinam@example.com");
-        this.pedidoService.registrar(pedido);
+
+        //caso 1 (>100)
+        PedidoService pedidoService = CDI.current().select(PedidoService.class).get();
+        System.out.println("------caso 1 >100");
+        Pedido pedido = new Pedido("Genessis Molina", "coca cola", 200.0, "gamolinam@example.com");
+        pedidoService.registrar(pedido);
+
+        //caso 2 (<=100)
+        System.out.println("------caso 2 <=100");
+         Pedido pedido2 = new Pedido("Genessis Molina", "coca cola", 90.0, "gamolinam@example.com");
+        pedidoService.registrar(pedido2);
+
+        // caso 3 (50)
+        System.out.println("------caso 3 <50");
+        Pedido pedido3 = new Pedido("Genessis Molina", "coca cola", 40.0, "gamolinam@example.com");
+        pedidoService.registrar(pedido3);
+
 
         System.out.println("\n-----------------------------------\n");
 

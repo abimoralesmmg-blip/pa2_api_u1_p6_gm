@@ -12,11 +12,16 @@ public class NotificadorSelector {
     @Inject
     private NotificadorSMS sms;
 
+    @Inject
+    private NotificadorWhatssap wat;
+
     public Notificador seleccionar (double total) {
-        if (total > 100) {
+        if (total >100) {
             return mail;
-        } else {
-            return sms;
+        }else if(total <50){
+        return wat;
+        }else {
+        return sms;
         }
 
     }
