@@ -25,10 +25,10 @@ public class Main {
         
         //modelos IoC
         //1.DI
-       /*  @Inject
+        @Inject
         private PedidoService pedidoService;
         
-        */
+        
 
          @Inject
         private BancaService bancaService;

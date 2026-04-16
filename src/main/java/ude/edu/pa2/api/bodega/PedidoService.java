@@ -4,7 +4,7 @@ import io.quarkus.arc.Unremovable;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-@Unremovable
+
 @ApplicationScoped
 public class PedidoService {
 
