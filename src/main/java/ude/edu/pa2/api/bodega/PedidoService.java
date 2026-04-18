@@ -33,20 +33,32 @@ public class PedidoService {
         this.notificadorMail = notificadorMail;
     }
 */
+
+  
+    @Inject
+    private ComprobanteSelector comprobanteSelector;
+
     @Inject
     private NotificadorSelector selector;
 
+    private PagoEstrategia pago;
 
-    public void registrar(Pedido pedido) {
+
+    public void registrar(Pedido pedido, PagoEstrategia pago) {
         System.out.println("registrando pedido");
         System.out.println(" cliente: " + pedido.getCliente());
         System.out.println("Total " + pedido.getTotal());
         System.out.println("guardando en la base de datos");
+        
+        pago.realizar(pedido.getTotal());
 
         
        Notificador notificador = this.selector.seleccionar(pedido.getTotal());
        notificador.enviar(pedido.getDestino(), "su pedido ha sido registrado");
-
+        
+       // 3. Comprobante (Físico o PDF según el destino)
+        Comprobante comprobante = comprobanteSelector.seleccionar(pedido.getDestino());
+        comprobante.enviar(pedido.getDestino(), "Comprobante de venta por $" + pedido.getTotal());
 
     }
 
