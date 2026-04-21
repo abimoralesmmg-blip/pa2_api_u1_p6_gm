@@ -10,6 +10,10 @@ import ude.edu.pa2.api.bodega.AmbitoInject;
 import ude.edu.pa2.api.bodega.AmbitoRequest;
 import ude.edu.pa2.api.bodega.AmbitoSingleton;
 import ude.edu.pa2.api.bodega.ClaseIntermedia;
+import ude.edu.pa2.api.deber2.ClaseIntermediaVeterinaria;
+import ude.edu.pa2.api.deber2.ConfiguracionContable;
+import ude.edu.pa2.api.deber2.HistorialClinico;
+import ude.edu.pa2.api.deber2.NotificacionCita;
 
 
 @QuarkusMain
@@ -37,6 +41,18 @@ public class Main {
 
         @Inject
         private AmbitoSingleton ambitoSingleton;
+
+
+
+
+        @Inject
+        private ClaseIntermediaVeterinaria intermedia;
+        @Inject
+        private ConfiguracionContable contable;
+        @Inject
+        private HistorialClinico historia;
+        @Inject
+        private NotificacionCita cita;
         
         @Override
         public int run(String... args) {
@@ -73,7 +89,37 @@ public class Main {
 
         this.claseIntermedia.imprimirObjetoValorSingleton();
 
+
+
+
+
+        
+
+       System.out.println(" \n***** DEBER 2: VETERINARIA *****\n");
+
+        System.out.println("--- DESDE MAIN ---");
+        System.out.println("Pago 1: " + this.contable.calcularPago(10.0)); 
+        System.out.println("Pago 2: " + this.contable.calcularPago(20.0)); 
+        System.out.println(this.cita.enviarNotificacion("Loba", "erika@gmail")); 
+        System.out.println(this.historia.registrarVisita("Loba")); 
+
+        System.out.println("-----------------------");
+
+        System.out.println("Pago 1: " + this.contable.calcularPago(40.0)); 
+        System.out.println("Pago 2: " + this.contable.calcularPago(20.0)); 
+        System.out.println(this.cita.enviarNotificacion("Baxter", "erika@gmail")); 
+        System.out.println(this.historia.registrarVisita("Baxter")); 
+
+
+        this.intermedia.imprimirEstado();
+        this.intermedia.imprimirEstado();
+
         return 0;
+
+
+
+
+
 
         }
     }
