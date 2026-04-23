@@ -10,10 +10,14 @@ import ude.edu.pa2.api.bodega.AmbitoInject;
 import ude.edu.pa2.api.bodega.AmbitoRequest;
 import ude.edu.pa2.api.bodega.AmbitoSingleton;
 import ude.edu.pa2.api.bodega.ClaseIntermedia;
+import ude.edu.pa2.api.bodega.EstadisticasVentaGlobales;
+import ude.edu.pa2.api.bodega.ProcesadorVentaService;
+import ude.edu.pa2.api.bodega.Venta;
 
 
 @QuarkusMain
 public class Main {
+
 
     public static void main(String... args) {
         
@@ -22,58 +26,27 @@ public class Main {
 
     
     public static class App implements QuarkusApplication{
-        
-         @Inject
-        private AmbitoAplicacion ambitoAplicacion;
 
-        @Inject
-        private ClaseIntermedia claseIntermedia;
+     @Inject
+    private ProcesadorVentaService procesadorVentaService;
 
-        @Inject
-        private AmbitoRequest ambitoRequest;
-
-        @Inject
-        private AmbitoInject ambitoInject;
-
-        @Inject
-        private AmbitoSingleton ambitoSingleton;
+    @Inject
+    private EstadisticasVentaGlobales estadisticasVentaGlobales;
         
         @Override
         public int run(String... args) {
         
-        System.out.println("*******Ambito ApplicationScoped********** ");
-        System.out.println(this.ambitoAplicacion);
+            Venta v1 = new Venta("Genessis Molina", 80);
+            this.procesadorVentaService.procesar(v1);
 
-        System.out.println(this.ambitoAplicacion.incrementar());
-        System.out.println(this.ambitoAplicacion.incrementar());
-        System.out.println(this.ambitoAplicacion.incrementar());
+             Venta v2 = new Venta("Erika Morales", 20);
+            this.procesadorVentaService.procesar(v2);
 
+             Venta v3 = new Venta("Marco Sandoval", 30);
+            this.procesadorVentaService.procesar(v3);
 
-        this.claseIntermedia.imprimirObjetoValor();
-
-        /*
-        System.out.println("*******Ambito Request********** ");
-        System.out.println(this.ambitoRequest.incrementar());
-        System.out.println(this.ambitoRequest.incrementar());
-        System.out.println(this.ambitoRequest.incrementar());
-
-        */
-
-        System.out.println("*******Ambito Dependent********** ");
-        System.out.println(this.ambitoInject.incrementar());
-        System.out.println(this.ambitoInject.incrementar());
-        System.out.println(this.ambitoInject.incrementar());
-
-        this.claseIntermedia.imprimirObjetoValorInject();
-
-        System.out.println("*******Ambito singleton********** ");
-        System.out.println(this.ambitoSingleton.incrementar());
-        System.out.println(this.ambitoSingleton.incrementar());
-        System.out.println(this.ambitoSingleton.incrementar());
-
-        this.claseIntermedia.imprimirObjetoValorSingleton();
-
-        return 0;
+            this.estadisticasVentaGlobales.mostrarEstadisticasGlobales();
+            return 0;
 
         }
     }
