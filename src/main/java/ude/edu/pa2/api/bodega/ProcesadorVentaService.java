@@ -9,11 +9,14 @@ public class ProcesadorVentaService {
     @Inject
     private EstadisticasVentaGlobales estadisticasVentaGlobales;
 
+    //aqui como inyecto TrakingVenta se crea un objeto 
     @Inject
     private TrakingVenta trakingVenta;
 
     public void procesar (Venta venta){
 
+        this.trakingVenta.reiniciar();
+        
         this.trakingVenta.iniciar();
         // inicia la venta
         System.out.println("****PROCESANDO VENTA****");
