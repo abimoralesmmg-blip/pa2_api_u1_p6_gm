@@ -1,81 +1,55 @@
-# pa2_api_u1_p6_gm
+Tarea 3:  ApplicationScoped, Dependent y Singleton
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+1. @ApplicationScoped
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+Se utiliza para beans que mantienen una lógica de negocio global o configuraciones que deben ser compartidas por todos los usuarios y componentes durante toda la vida de la aplicación.
 
-## Running the application in dev mode
+-GestorDeSesionesGlobales: Mantiene el conteo y la gestión de cuántos usuarios están conectados simultáneamente al sistema.
 
-You can run your application in dev mode that enables live coding using:
+-PoolDeConexionesExternas: Un bean que administra un grupo de conexiones hacia una API de terceros (como un servicio de mapas o clima) para reutilizarlas.
 
-```shell script
-./mvnw quarkus:dev
-```
+-EstadoDelSistema: Almacena si la veterinaria está "Abierta" o "Cerrada" para servicios de emergencia.
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+-ConversorMoneda: Servicio que provee el tipo de cambio del día para pagos en dólares o moneda local.
 
-## Packaging and running the application
+-PoliticaDescuento: Define los descuentos por temporada (ej. mes de la vacunación) aplicables a todos.
 
-The application can be packaged using:
+-InventarioGeneral: Mantiene el conteo total de vacunas disponibles en el stock compartido.
 
-```shell script
-./mvnw package
-```
+-BalanceadorDeCargaInterno: Un servicio que decide a qué servidor externo enviar una petición, manteniendo el contador de carga de cada uno.
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+2. @Dependent
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+Es el ámbito por defecto. Se crea una instancia nueva por cada punto de inyección. Es ideal para objetos que deben ser independientes y no compartir estado entre clases.
 
-If you want to build an _über-jar_, execute the following command:
+-HistorialClinico: Cada vez que un médico lo solicita, se crea un registro limpio para un paciente específico.
 
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
+-GeneradorDeCodigoQR: Bean que genera una imagen de código QR única para una cita médica o pedido; se destruye tras su uso.
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+-ValidadorDeSeguridadDeToken: Verifica la firma y expiración de una clave de acceso única para cada solicitud entrante.
 
-## Creating a native executable
+-GeneradorDeReporte: Crea un documento temporal con los resultados de un examen de laboratorio.
 
-You can create a native executable using:
+-ProcesadorDePagoTemporal: Gestiona los datos de una transacción específica antes de ser enviada al banco.
 
-```shell script
-./mvnw package -Dnative
-```
+-FiltroDeBusquedaAvanzada: Almacena los criterios de filtrado (fecha, nombre, categoría) que un usuario eligió en una búsqueda específica.
 
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
+-TicketDeTurno: Objeto que genera el número de espera para un cliente en la recepción.
 
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
+3. @Singleton
 
-You can then execute your native executable with: `./target/pa2_api_u1_p6_gm-1.0.0-SNAPSHOT-runner`
+Se utiliza para objetos utilitarios o servicios de infraestructura únicos. A diferencia de ApplicationScoped, no utiliza proxies de manera intensiva y suele ser para herramientas "sin estado" de negocio.
 
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
+-DespachadorDeEventosAsincronos: Un motor central que recibe mensajes y los distribuye a diferentes partes de la app en segundo plano.
 
-## Related Guides
+-MotorDePlantillasDeCorreo: Servicio único que carga los diseños de emails en memoria una sola vez y los rellena con datos cuando se solicita.
 
-- Hibernate ORM ([guide](https://quarkus.io/guides/hibernate-orm)): Define your persistent model with Hibernate ORM and Jakarta Persistence
-- RESTEasy Classic JSON-B ([guide](https://quarkus.io/guides/rest-json)): JSON-B serialization support for RESTEasy Classic
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplify your persistence code for Hibernate ORM via the active record or the repository pattern
-- RESTEasy Classic ([guide](https://quarkus.io/guides/resteasy)): REST endpoint framework implementing Jakarta REST and more
-- SmallRye JWT ([guide](https://quarkus.io/guides/security-jwt)): Secure your applications with JSON Web Token
-- JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
+-ConectorBaseDatos: Servicio central que gestiona la comunicación técnica con el motor de persistencia.
 
-## Provided Code
+-EncriptadorPassword: Utilitario para proteger las contraseñas de los usuarios del sistema.
 
-### Hibernate ORM
+-VerificadorConexion: Un hilo único que revisa si el servidor tiene acceso a internet para enviar reportes.
 
-Create your first JPA entity
+-LimpiadorDeTemporales: Servicio que borra archivos basura del sistema cada cierto tiempo.
 
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-
-### RESTEasy JAX-RS
-
-Easily start your RESTful Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started#the-jax-rs-resources)
+-CacheEstatico: Un almacén único para datos que nunca cambian (ej. lista de razas de perros o provincias).
