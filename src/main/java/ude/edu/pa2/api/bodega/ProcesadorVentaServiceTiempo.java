@@ -11,8 +11,9 @@ public class ProcesadorVentaServiceTiempo {
 
     //Se intercepta y se ejecuta el interceptor antes del metodo
     @MedirTiempo
+    @Log
     public void procesar (Venta venta){
-
+        
         // inicia la venta
         System.out.println("****PROCESANDO VENTA****");
         //consultando el stock de cada item
@@ -24,11 +25,12 @@ public class ProcesadorVentaServiceTiempo {
         } catch (Exception e) {
             
         }
-        
 
         // registro de estadisticas
         this.estadisticasVentaGlobales.registrarVenta(venta.getTotal());
         System.out.println("**** FINAL DE LA VENTA******");
+
+       //this.reProcesar(venta);
     }
 
     @MedirTiempo

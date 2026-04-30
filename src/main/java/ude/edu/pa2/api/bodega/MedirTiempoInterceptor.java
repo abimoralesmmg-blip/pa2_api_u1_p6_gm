@@ -1,5 +1,6 @@
 package ude.edu.pa2.api.bodega;
 
+import jakarta.annotation.Priority;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
@@ -7,6 +8,7 @@ import jakarta.interceptor.InvocationContext;
 //vinculando con la declaracion
 @MedirTiempo
 @Interceptor
+@Priority(2)
 public class MedirTiempoInterceptor {
     // programamos el interceptor
 
@@ -16,6 +18,7 @@ public class MedirTiempoInterceptor {
     public Object medir(InvocationContext context) throws Exception{
 
         System.out.println("--SE EJECUTO ANTES DEL METODO---");
+        System.out.println("Metodo interceptado: "+ context.getMethod().getName());
 
         long inicio = System.currentTimeMillis();
 

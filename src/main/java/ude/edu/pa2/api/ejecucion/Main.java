@@ -42,7 +42,7 @@ public class Main {
             System.out.println("\nTaller con tiempo Service");
             Venta v1 = new Venta("Genessis Molina", 80);
             this.procesadorVentaServiceTiempo.procesar(v1);
-            this.procesadorVentaServiceTiempo.reProcesar(v1);
+           // this.procesadorVentaServiceTiempo.reProcesar(v1);
             
             System.out.println("\nTaller con Registrar Service");
             this.inventario.registrar(v1);
