@@ -10,8 +10,10 @@ import ude.edu.pa2.api.bodega.AmbitoInject;
 import ude.edu.pa2.api.bodega.AmbitoRequest;
 import ude.edu.pa2.api.bodega.AmbitoSingleton;
 import ude.edu.pa2.api.bodega.ClaseIntermedia;
+import ude.edu.pa2.api.bodega.Compra;
 import ude.edu.pa2.api.bodega.EstadisticasVentaGlobales;
 import ude.edu.pa2.api.bodega.InventarioService;
+import ude.edu.pa2.api.bodega.ProcesadorCompraService;
 import ude.edu.pa2.api.bodega.ProcesadorVentaLineaService;
 import ude.edu.pa2.api.bodega.ProcesadorVentaService;
 import ude.edu.pa2.api.bodega.ProcesadorVentaService1;
@@ -32,21 +34,13 @@ public class Main {
     public static class App implements QuarkusApplication{
 
      @Inject
-    private ProcesadorVentaServiceTiempo procesadorVentaServiceTiempo;
-    @Inject
-    private InventarioService inventario;
+    private ProcesadorCompraService compraService;
         
         @Override
         public int run(String... args) {
         
-            System.out.println("\nTaller con tiempo Service");
-            Venta v1 = new Venta("Genessis Molina", 80);
-            this.procesadorVentaServiceTiempo.procesar(v1);
-           // this.procesadorVentaServiceTiempo.reProcesar(v1);
-            
-            System.out.println("\nTaller con Registrar Service");
-            this.inventario.registrar(v1);
-
+            Compra comp1= new Compra("Genessis Molina", Double.valueOf(100));
+            this.compraService.procesa(comp1);
             return 0;
 
         }
