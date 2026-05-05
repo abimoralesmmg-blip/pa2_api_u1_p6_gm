@@ -19,6 +19,7 @@ import ude.edu.pa2.api.bodega.ProcesadorVentaService;
 import ude.edu.pa2.api.bodega.ProcesadorVentaService1;
 import ude.edu.pa2.api.bodega.ProcesadorVentaServiceTiempo;
 import ude.edu.pa2.api.bodega.Venta;
+import ude.edu.pa2.api.deber4.ProcesadorImpuestoService;
 
 
 @QuarkusMain
@@ -35,12 +36,19 @@ public class Main {
 
      @Inject
     private ProcesadorCompraService compraService;
+    @Inject
+    private ProcesadorImpuestoService impuestoService;
         
         @Override
         public int run(String... args) {
         
             Compra comp1= new Compra("Genessis Molina", Double.valueOf(100));
             this.compraService.procesa(comp1);
+
+
+            System.out.println("*****DEBER4: Extensiones******");
+            Compra comp2= new Compra("Genessis Molina", Double.valueOf(200));
+            this.impuestoService.procesa(comp2);
             return 0;
 
         }
