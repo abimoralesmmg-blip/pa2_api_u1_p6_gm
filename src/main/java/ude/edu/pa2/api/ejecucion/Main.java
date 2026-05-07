@@ -45,10 +45,6 @@ public class Main {
             Compra comp1= new Compra("Genessis Molina", Double.valueOf(100));
             this.compraService.procesa(comp1);
 
-
-            System.out.println("*****DEBER4: Extensiones******");
-            Compra comp2= new Compra("Genessis Molina", Double.valueOf(200));
-            this.impuestoService.procesa(comp2);
             return 0;
 
         }
